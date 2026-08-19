@@ -1,0 +1,1420 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tech Thursday Mystery Box</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0b12;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: #151522;
+    padding: 30px 22px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0,0,0,.5);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.logo {
+    font-size: 55px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+p {
+    color: #c7c7d5;
+    line-height: 1.6;
+}
+
+.box-number {
+    display: inline-block;
+    background: #242438;
+    color: #aaaaff;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #6c63ff;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.02);
+}
+
+.option {
+    background: #222235;
+    text-align: left;
+    border: 2px solid transparent;
+}
+
+.option.selected {
+    background: #2d2b52;
+    border-color: #6c63ff;
+}
+
+.timer {
+    color: #ffcc66;
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.attempts {
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.progress {
+    color: #aaaaff;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #29293b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 20%;
+    background: #6c63ff;
+    transition: .3s;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+
+.correct {
+    background: #153d29;
+    color: #69e6a5;
+}
+
+.wrong {
+    background: #452020;
+    color: #ff8585;
+}
+
+.puzzle-box,
+.riddle-box,
+.scene-instruction {
+    background: #222235;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.sequence {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.riddle-box {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.find-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    background: #10101a;
+    padding: 12px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.letter {
+    background: #222235;
+    padding: 10px 2px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.scene {
+    background: #10101a;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.scene svg {
+    width: 100%;
+    display: block;
+}
+
+.reward {
+    font-size: 70px;
+}
+
+.claim-code {
+    background: #222235;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.instagram {
+    background: #e1306c;
+}
+
+.footer {
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<!-- ================= START ================= -->
+
+<div id="startScreen">
+
+    <div class="logo">🔐</div>
+
+    <div class="box-number">
+        TECHNO THURSDAY
+    </div>
+
+    <h1>TECH MYSTERY BOX 👀</h1>
+
+    <p>
+        Welcome to Tech Thursday!
+    </p>
+
+    <p>
+        Five challenges are waiting for you.
+    </p>
+
+    <h2>🧠 Think • 🧩 Solve • 🔎 Find</h2>
+
+    <p>
+        Complete all five challenges
+        to unlock your reward.
+    </p>
+
+    <p>
+        You have <b>3 attempts</b>.
+    </p>
+
+    <button onclick="startGame()">
+        🔓 START CHALLENGE
+    </button>
+
+</div>
+
+
+<!-- ================= CHALLENGE ================= -->
+
+<div id="challengeScreen" class="hidden">
+
+    <div class="box-number" id="challengeNumber">
+        CHALLENGE 1 OF 5
+    </div>
+
+    <div class="progress">
+
+        Progress:
+        <span id="progressText">1 / 5</span>
+
+        <div class="progress-bar">
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="timer">
+        ⏱️ Time:
+        <span id="time">60</span>s
+    </div>
+
+    <h2 id="challengeTitle"></h2>
+
+    <div id="challengeContent"></div>
+
+    <button onclick="submitAnswer()">
+        SUBMIT ANSWER
+    </button>
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+    <div class="attempts">
+        Attempts remaining:
+        <span id="attempts">3</span>
+    </div>
+
+</div>
+
+
+<!-- ================= SUCCESS ================= -->
+
+<div id="successScreen" class="hidden">
+
+    <div class="reward">
+        🎉
+    </div>
+
+    <h1>
+        YOU CRACKED IT!
+    </h1>
+
+    <p>
+        Congratulations!
+    </p>
+
+    <p>
+        You completed all
+        <b>5 Tech Thursday challenges.</b>
+    </p>
+
+    <h2>
+        🍫 YOUR REWARD
+    </h2>
+
+    <p>
+        Show this claim code
+        to a Tech Club volunteer.
+    </p>
+
+    <div
+        class="claim-code"
+        id="claimCode">
+    </div>
+
+    <p>
+        One claim code = one reward.
+    </p>
+
+    <button
+        class="instagram"
+        onclick="openInstagram()">
+
+        📸 Follow Tech Club
+
+    </button>
+
+</div>
+
+
+<!-- ================= FAILURE ================= -->
+
+<div id="failedScreen" class="hidden">
+
+    <div class="reward">
+        😈
+    </div>
+
+    <h1>
+        MISSION FAILED
+    </h1>
+
+    <p>
+        You used all your attempts
+        or ran out of time.
+    </p>
+
+    <button onclick="location.reload()">
+
+        🔄 TRY AGAIN
+
+    </button>
+
+</div>
+
+
+<div class="footer">
+    Powered by Tech Club 🚀
+</div>
+
+</div>
+
+
+<script>
+
+/* ==================================================
+   CHALLENGES
+================================================== */
+
+const challenges = [
+
+    /* ---------- 1 MCQ ---------- */
+
+    {
+        type: "mcq",
+
+        title: "🧠 Challenge 1 – Tech MCQ",
+
+        question:
+        "Which technology allows physical objects to collect and exchange data over a network?",
+
+        options: [
+            "Artificial Intelligence",
+            "Internet of Things (IoT)",
+            "Virtual Reality",
+            "Blockchain"
+        ],
+
+        answer: 1
+    },
+
+
+    /* ---------- 2 PUZZLE ---------- */
+
+    {
+        type: "puzzle",
+
+        title: "🧩 Challenge 2 – Crack the Pattern",
+
+        question:
+        "Find the missing number:",
+
+        sequence:
+        "2 → 6 → 12 → 20 → 30 → ?",
+
+        options: [
+            "36",
+            "40",
+            "42",
+            "44"
+        ],
+
+        answer: 2
+    },
+
+
+    /* ---------- 3 RIDDLE ---------- */
+
+    {
+        type: "riddle",
+
+        title: "🕵️ Challenge 3 – Tech Riddle",
+
+        question:
+        "I can think without a brain,<br>" +
+        "learn without a classroom,<br>" +
+        "and help humans make decisions.<br><br>" +
+        "What technology am I?",
+
+        options: [
+            "Artificial Intelligence",
+            "Bluetooth",
+            "GPS",
+            "USB"
+        ],
+
+        answer: 0
+    },
+
+
+    /* ---------- 4 FIND ME ---------- */
+
+    {
+        type: "find",
+
+        title: "🔎 Challenge 4 – FIND ME!",
+
+        question:
+        "A technology word is hidden inside the grid. Find it!",
+
+        options: [
+            "ROBOT",
+            "CLOUD",
+            "LASER",
+            "DRONE"
+        ],
+
+        answer: 0
+    },
+
+
+    /* ---------- 5 SCENE ---------- */
+
+    {
+        type: "scene",
+
+        title: "🌆 Challenge 5 – Tech Scene",
+
+        question:
+        "Look carefully at the scene. Which group of technologies is represented?",
+
+        options: [
+            "AI + IoT + 5G + Cloud",
+            "DVD + Fax + Pager + VHS",
+            "Typewriter + Radio + CD + Calculator",
+            "Torch + Compass + Map + Radio"
+        ],
+
+        answer: 0
+    }
+
+];
+
+
+/* ==================================================
+   VARIABLES
+================================================== */
+
+let currentChallenge = 0;
+
+let attempts = 3;
+
+let selectedAnswer = null;
+
+let timeLeft = 60;
+
+let timer;
+
+
+/* ==================================================
+   START GAME
+================================================== */
+
+function startGame() {
+
+    document
+        .getElementById("startScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("challengeScreen")
+        .classList.remove("hidden");
+
+    loadChallenge();
+}
+
+
+/* ==================================================
+   LOAD CHALLENGE
+================================================== */
+
+function loadChallenge() {
+
+    clearInterval(timer);
+
+    selectedAnswer = null;
+
+    timeLeft = 60;
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    document.getElementById("time").innerText =
+        timeLeft;
+
+    document.getElementById("attempts").innerText =
+        attempts;
+
+    document.getElementById("challengeNumber").innerText =
+        "CHALLENGE " +
+        (currentChallenge + 1) +
+        " OF 5";
+
+    document.getElementById("progressText").innerText =
+        (currentChallenge + 1) +
+        " / 5";
+
+    document.getElementById("progressFill").style.width =
+        ((currentChallenge + 1) * 20) + "%";
+
+    document.getElementById("challengeTitle").innerText =
+        challenge.title;
+
+
+    const content =
+        document.getElementById("challengeContent");
+
+    content.innerHTML = "";
+
+
+    /* ================= MCQ ================= */
+
+    if (challenge.type === "mcq") {
+
+        const p =
+            document.createElement("p");
+
+        p.innerText =
+            challenge.question;
+
+        content.appendChild(p);
+
+        createOptions(
+            content,
+            challenge.options
+        );
+    }
+
+
+    /* ================= PUZZLE ================= */
+
+    if (challenge.type === "puzzle") {
+
+        const p =
+            document.createElement("p");
+
+        p.innerText =
+            challenge.question;
+
+        content.appendChild(p);
+
+
+        const box =
+            document.createElement("div");
+
+        box.className =
+            "puzzle-box";
+
+        box.innerHTML =
+            `<div class="sequence">
+                ${challenge.sequence}
+            </div>`;
+
+        content.appendChild(box);
+
+
+        createOptions(
+            content,
+            challenge.options
+        );
+    }
+
+
+    /* ================= RIDDLE ================= */
+
+    if (challenge.type === "riddle") {
+
+        const box =
+            document.createElement("div");
+
+        box.className =
+            "riddle-box";
+
+        box.innerHTML =
+            challenge.question;
+
+        content.appendChild(box);
+
+
+        createOptions(
+            content,
+            challenge.options
+        );
+    }
+
+
+    /* ================= FIND ME ================= */
+
+    if (challenge.type === "find") {
+
+        const p =
+            document.createElement("p");
+
+        p.innerText =
+            challenge.question;
+
+        content.appendChild(p);
+
+
+        createFindGrid(content);
+
+
+        createOptions(
+            content,
+            challenge.options
+        );
+    }
+
+
+    /* ================= SCENE ================= */
+
+    if (challenge.type === "scene") {
+
+        const p =
+            document.createElement("p");
+
+        p.innerText =
+            challenge.question;
+
+        content.appendChild(p);
+
+
+        const scene =
+            document.createElement("div");
+
+        scene.className =
+            "scene";
+
+
+        scene.innerHTML = `
+
+        <svg
+            viewBox="0 0 600 350"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <!-- NIGHT SKY -->
+
+            <rect
+                width="600"
+                height="350"
+                fill="#17172b"/>
+
+            <circle
+                cx="520"
+                cy="55"
+                r="25"
+                fill="#eeeecc"/>
+
+
+            <!-- BUILDINGS -->
+
+            <rect
+                x="40"
+                y="120"
+                width="100"
+                height="180"
+                fill="#30304b"/>
+
+            <rect
+                x="160"
+                y="80"
+                width="110"
+                height="220"
+                fill="#363653"/>
+
+            <rect
+                x="290"
+                y="110"
+                width="100"
+                height="190"
+                fill="#292944"/>
+
+            <rect
+                x="410"
+                y="90"
+                width="130"
+                height="210"
+                fill="#343450"/>
+
+
+            <!-- WINDOWS -->
+
+            <g fill="#ffcc66">
+
+                <rect x="60" y="145"
+                      width="18" height="18"/>
+
+                <rect x="100" y="145"
+                      width="18" height="18"/>
+
+                <rect x="180" y="110"
+                      width="18" height="18"/>
+
+                <rect x="220" y="110"
+                      width="18" height="18"/>
+
+                <rect x="310" y="140"
+                      width="18" height="18"/>
+
+                <rect x="350" y="140"
+                      width="18" height="18"/>
+
+                <rect x="435" y="120"
+                      width="18" height="18"/>
+
+                <rect x="475" y="120"
+                      width="18" height="18"/>
+
+            </g>
+
+
+            <!-- AI CAMERA -->
+
+            <rect
+                x="65"
+                y="195"
+                width="50"
+                height="30"
+                rx="8"
+                fill="#222235"
+                stroke="#69e6a5"
+                stroke-width="4"/>
+
+            <circle
+                cx="90"
+                cy="210"
+                r="8"
+                fill="#69e6a5"/>
+
+
+            <!-- WIRELESS SIGNAL -->
+
+            <path
+                d="M180 190
+                   Q215 150 250 190"
+
+                fill="none"
+                stroke="#aaaaff"
+                stroke-width="5"/>
+
+            <path
+                d="M195 200
+                   Q215 175 235 200"
+
+                fill="none"
+                stroke="#aaaaff"
+                stroke-width="5"/>
+
+
+            <!-- 5G TOWER -->
+
+            <line
+                x1="340"
+                y1="180"
+                x2="340"
+                y2="235"
+                stroke="#ffcc66"
+                stroke-width="6"/>
+
+            <path
+                d="M325 195
+                   Q340 180 355 195"
+
+                fill="none"
+                stroke="#ffcc66"
+                stroke-width="4"/>
+
+            <path
+                d="M318 207
+                   Q340 185 362 207"
+
+                fill="none"
+                stroke="#ffcc66"
+                stroke-width="4"/>
+
+
+            <!-- CLOUD -->
+
+            <circle
+                cx="455"
+                cy="210"
+                r="25"
+                fill="#aaaaff"/>
+
+            <circle
+                cx="485"
+                cy="205"
+                r="30"
+                fill="#aaaaff"/>
+
+            <circle
+                cx="515"
+                cy="215"
+                r="22"
+                fill="#aaaaff"/>
+
+            <rect
+                x="455"
+                y="205"
+                width="60"
+                height="30"
+                fill="#aaaaff"/>
+
+
+            <!-- SMART CAR -->
+
+            <rect
+                x="220"
+                y="270"
+                width="150"
+                height="35"
+                rx="10"
+                fill="#6c63ff"/>
+
+            <rect
+                x="245"
+                y="250"
+                width="90"
+                height="30"
+                rx="8"
+                fill="#555577"/>
+
+            <circle
+                cx="250"
+                cy="310"
+                r="15"
+                fill="#08080c"/>
+
+            <circle
+                cx="340"
+                cy="310"
+                r="15"
+                fill="#08080c"/>
+
+
+            <!-- DRONE -->
+
+            <line
+                x1="85"
+                y1="55"
+                x2="125"
+                y2="55"
+                stroke="#aaaaff"
+                stroke-width="5"/>
+
+            <line
+                x1="105"
+                y1="40"
+                x2="105"
+                y2="70"
+                stroke="#aaaaff"
+                stroke-width="5"/>
+
+            <circle
+                cx="85"
+                cy="55"
+                r="8"
+                fill="#69e6a5"/>
+
+            <circle
+                cx="125"
+                cy="55"
+                r="8"
+                fill="#69e6a5"/>
+
+
+            <!-- ROAD -->
+
+            <rect
+                x="0"
+                y="300"
+                width="600"
+                height="50"
+                fill="#111118"/>
+
+            <line
+                x1="0"
+                y1="325"
+                x2="600"
+                y2="325"
+                stroke="#777"
+                stroke-width="3"
+                stroke-dasharray="20 15"/>
+
+        </svg>
+
+        <div class="scene-instruction">
+
+            🔎 Study the scene carefully.
+            Identify the technologies represented
+            by the objects and signals.
+
+        </div>
+        `;
+
+
+        content.appendChild(scene);
+
+
+        createOptions(
+            content,
+            challenge.options
+        );
+    }
+
+
+    startTimer();
+}
+
+
+/* ==================================================
+   CREATE OPTIONS
+================================================== */
+
+function createOptions(
+    container,
+    options
+) {
+
+    options.forEach(
+        function(option, index) {
+
+            const button =
+                document.createElement("button");
+
+            button.className =
+                "option";
+
+            button.innerText =
+                String.fromCharCode(65 + index) +
+                ". " +
+                option;
+
+
+            button.onclick =
+                function() {
+
+                    selectAnswer(
+                        index,
+                        button
+                    );
+
+                };
+
+
+            container.appendChild(button);
+        }
+    );
+}
+
+
+/* ==================================================
+   FIND ME GRID
+================================================== */
+
+function createFindGrid(container) {
+
+    const grid =
+        document.createElement("div");
+
+    grid.className =
+        "find-grid";
+
+
+    /*
+       ROBOT is hidden horizontally
+       in row 4.
+    */
+
+    const letters = [
+
+        "Q","M","X","A","P","L","T","Z",
+
+        "B","K","R","D","Y","N","C","F",
+
+        "G","H","W","S","E","J","L","P",
+
+        "A","R","O","B","O","T","X","Q",
+
+        "N","V","C","L","M","D","K","S",
+
+        "T","P","A","Y","F","G","H","J",
+
+        "L","C","D","N","Q","W","E","R",
+
+        "Z","X","B","M","S","K","P","A"
+
+    ];
+
+
+    letters.forEach(
+        function(letter) {
+
+            const cell =
+                document.createElement("div");
+
+            cell.className =
+                "letter";
+
+            cell.innerText =
+                letter;
+
+            grid.appendChild(cell);
+        }
+    );
+
+
+    container.appendChild(grid);
+}
+
+
+/* ==================================================
+   SELECT ANSWER
+================================================== */
+
+function selectAnswer(
+    index,
+    button
+) {
+
+    selectedAnswer =
+        index;
+
+
+    document
+        .querySelectorAll(".option")
+        .forEach(
+            function(btn) {
+
+                btn.classList.remove(
+                    "selected"
+                );
+
+            }
+        );
+
+
+    button.classList.add(
+        "selected"
+    );
+}
+
+
+/* ==================================================
+   SUBMIT ANSWER
+================================================== */
+
+function submitAnswer() {
+
+    if (selectedAnswer === null) {
+
+        showMessage(
+            "⚠️ Please select an answer first.",
+            "wrong"
+        );
+
+        return;
+    }
+
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    if (
+        selectedAnswer ===
+        challenge.answer
+    ) {
+
+        clearInterval(timer);
+
+
+        showMessage(
+            "✅ Correct! Challenge unlocked!",
+            "correct"
+        );
+
+
+        setTimeout(
+            function() {
+
+                currentChallenge++;
+
+
+                if (
+                    currentChallenge >=
+                    challenges.length
+                ) {
+
+                    showSuccess();
+
+                }
+                else {
+
+                    loadChallenge();
+
+                }
+
+            },
+            900
+        );
+
+    }
+    else {
+
+        attempts--;
+
+
+        document
+            .getElementById("attempts")
+            .innerText =
+            attempts;
+
+
+        selectedAnswer =
+            null;
+
+
+        document
+            .querySelectorAll(".option")
+            .forEach(
+                function(btn) {
+
+                    btn.classList.remove(
+                        "selected"
+                    );
+
+                }
+            );
+
+
+        showMessage(
+            "❌ Wrong answer. Try again!",
+            "wrong"
+        );
+
+
+        if (attempts <= 0) {
+
+            clearInterval(timer);
+
+
+            setTimeout(
+                showFailure,
+                900
+            );
+        }
+    }
+}
+
+
+/* ==================================================
+   TIMER
+================================================== */
+
+function startTimer() {
+
+    clearInterval(timer);
+
+
+    timer =
+        setInterval(
+            function() {
+
+                timeLeft--;
+
+
+                document
+                    .getElementById("time")
+                    .innerText =
+                    timeLeft;
+
+
+                if (
+                    timeLeft <= 0
+                ) {
+
+                    clearInterval(timer);
+
+                    showFailure();
+
+                }
+
+            },
+            1000
+        );
+}
+
+
+/* ==================================================
+   MESSAGE
+================================================== */
+
+function showMessage(
+    text,
+    type
+) {
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    message.innerText =
+        text;
+
+
+    message.className =
+        "message " + type;
+
+
+    message.style.display =
+        "block";
+}
+
+
+/* ==================================================
+   SUCCESS
+================================================== */
+
+function showSuccess() {
+
+    clearInterval(timer);
+
+
+    document
+        .getElementById(
+            "challengeScreen"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+
+    document
+        .getElementById(
+            "successScreen"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+
+    document
+        .getElementById(
+            "claimCode"
+        )
+        .innerText =
+        generateClaimCode();
+}
+
+
+/* ==================================================
+   FAILURE
+================================================== */
+
+function showFailure() {
+
+    clearInterval(timer);
+
+
+    document
+        .getElementById(
+            "challengeScreen"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+
+    document
+        .getElementById(
+            "failedScreen"
+        )
+        .classList.remove(
+            "hidden"
+        );
+}
+
+
+/* ==================================================
+   CLAIM CODE
+================================================== */
+
+function generateClaimCode() {
+
+    const chars =
+        "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+
+    let code =
+        "TECH-";
+
+
+    for (
+        let i = 0;
+        i < 4;
+        i++
+    ) {
+
+        code +=
+            chars[
+                Math.floor(
+                    Math.random() *
+                    chars.length
+                )
+            ];
+    }
+
+
+    return code;
+}
+
+
+/* ==================================================
+   INSTAGRAM
+================================================== */
+
+function openInstagram() {
+
+    /*
+       CHANGE THIS
+       TO YOUR REAL INSTAGRAM PAGE.
+    */
+
+    window.open(
+        "https://instagram.com/YOUR_INSTAGRAM",
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
+```
