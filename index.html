@@ -1,353 +1,725 @@
 ```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
 <title>Tech Thursday Mystery Box</title>
 
+
 <style>
+
+/* =====================================================
+   BASIC SETTINGS
+===================================================== */
+
 * {
     box-sizing: border-box;
 }
 
 body {
+
     margin: 0;
+
     min-height: 100vh;
+
     padding: 20px;
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
+
     background: #0b0b12;
+
     color: white;
+
     font-family: Arial, sans-serif;
 }
 
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
 .container {
+
     width: 100%;
+
     max-width: 600px;
+
     background: #151522;
+
     padding: 30px 22px;
+
     border-radius: 24px;
+
     text-align: center;
-    box-shadow: 0 15px 50px rgba(0,0,0,.5);
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.5);
 }
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
 
 .hidden {
     display: none !important;
 }
 
+
 .logo {
+
     font-size: 55px;
+
+    margin-bottom: 10px;
 }
+
 
 h1 {
+
     font-size: 30px;
-    margin: 8px 0;
+
+    margin: 8px 0 10px;
 }
 
+
 h2 {
+
     font-size: 23px;
 }
 
+
 p {
+
     color: #c7c7d5;
+
     line-height: 1.6;
 }
 
+
+/* =====================================================
+   BOX LABEL
+===================================================== */
+
 .box-number {
+
     display: inline-block;
+
     background: #242438;
+
     color: #aaaaff;
+
     padding: 7px 14px;
+
     border-radius: 20px;
+
     font-size: 14px;
+
     margin-bottom: 15px;
 }
 
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
 button {
+
     width: 100%;
+
     border: 0;
+
     border-radius: 14px;
+
     padding: 15px;
+
     margin-top: 12px;
+
     font-size: 16px;
+
     font-weight: bold;
+
     cursor: pointer;
+
     background: #6c63ff;
+
     color: white;
+
+    transition: 0.2s;
 }
 
+
 button:hover {
+
     transform: scale(1.02);
 }
 
+
+/* =====================================================
+   ANSWER OPTIONS
+===================================================== */
+
 .option {
+
     background: #222235;
+
     text-align: left;
+
     border: 2px solid transparent;
 }
 
+
+.option:hover {
+
+    background: #2b2b45;
+}
+
+
 .option.selected {
+
     background: #2d2b52;
+
     border-color: #6c63ff;
 }
 
+
+/* =====================================================
+   TIMER
+===================================================== */
+
 .timer {
+
     color: #ffcc66;
+
     font-size: 18px;
+
     margin: 12px 0;
 }
 
+
+/* =====================================================
+   ATTEMPTS
+===================================================== */
+
 .attempts {
+
     color: #aaa;
+
     font-size: 14px;
+
     margin-top: 10px;
 }
 
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
 .progress {
+
     color: #aaaaff;
+
     font-size: 14px;
+
     margin: 15px 0;
 }
 
+
 .progress-bar {
+
     height: 8px;
+
     background: #29293b;
+
     border-radius: 10px;
+
     overflow: hidden;
+
     margin-top: 8px;
 }
 
+
 .progress-fill {
+
     height: 100%;
+
     width: 20%;
+
     background: #6c63ff;
-    transition: .3s;
+
+    transition: 0.3s;
 }
 
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
 .message {
+
     display: none;
+
     padding: 12px;
+
     margin-top: 15px;
+
     border-radius: 12px;
 }
 
+
 .correct {
+
     background: #153d29;
+
     color: #69e6a5;
 }
 
+
 .wrong {
+
     background: #452020;
+
     color: #ff8585;
 }
 
-.puzzle-box,
-.riddle-box,
-.scene-instruction {
+
+/* =====================================================
+   PUZZLE
+===================================================== */
+
+.puzzle-box {
+
     background: #222235;
+
     border-radius: 15px;
+
     padding: 20px;
+
     margin: 15px 0;
 }
 
+
 .sequence {
+
     font-size: 27px;
+
     font-weight: bold;
+
     letter-spacing: 3px;
 }
 
+
+/* =====================================================
+   RIDDLE
+===================================================== */
+
 .riddle-box {
+
+    background: #222235;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin: 15px 0;
+
     font-size: 18px;
+
     line-height: 1.8;
 }
 
+
+/* =====================================================
+   FIND ME GRID
+===================================================== */
+
 .find-grid {
+
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+
+    grid-template-columns:
+        repeat(8, 1fr);
+
     gap: 5px;
+
     background: #10101a;
+
     padding: 12px;
+
     border-radius: 15px;
+
     margin: 20px 0;
 }
 
+
 .letter {
+
     background: #222235;
+
     padding: 10px 2px;
+
     border-radius: 6px;
+
     font-weight: bold;
+
+    font-size: 15px;
 }
 
+
+/* =====================================================
+   TECHNOLOGY SCENE
+===================================================== */
+
 .scene {
+
     background: #10101a;
+
     border-radius: 15px;
+
     overflow: hidden;
+
     margin: 15px 0;
 }
 
+
 .scene svg {
+
     width: 100%;
+
     display: block;
 }
 
-.reward {
-    font-size: 70px;
+
+.scene-instruction {
+
+    background: #222235;
+
+    border-radius: 15px;
+
+    padding: 15px;
+
+    margin-top: 10px;
+
+    color: #c7c7d5;
 }
 
+
+/* =====================================================
+   SUCCESS
+===================================================== */
+
+.reward {
+
+    font-size: 70px;
+
+    margin: 10px 0;
+}
+
+
 .claim-code {
+
     background: #222235;
+
     padding: 15px;
+
     border-radius: 12px;
+
     font-size: 28px;
+
     font-weight: bold;
+
     letter-spacing: 4px;
+
     margin: 15px 0;
 }
 
+
+/* =====================================================
+   INSTAGRAM BUTTON
+===================================================== */
+
 .instagram {
+
     background: #e1306c;
 }
 
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
 .footer {
+
     color: #777;
+
     font-size: 12px;
+
     margin-top: 25px;
 }
+
 </style>
+
 </head>
 
 
 <body>
 
+
 <div class="container">
 
-<!-- ================= START ================= -->
+
+<!-- ==================================================
+     START SCREEN
+================================================== -->
 
 <div id="startScreen">
 
-    <div class="logo">🔐</div>
 
-    <div class="box-number">
-        TECHNO THURSDAY
+    <div class="logo">
+
+        🔐
+
     </div>
 
-    <h1>TECH MYSTERY BOX 👀</h1>
+
+    <div class="box-number">
+
+        TECHNO THURSDAY
+
+    </div>
+
+
+    <h1>
+
+        TECH MYSTERY BOX 👀
+
+    </h1>
+
 
     <p>
+
         Welcome to Tech Thursday!
+
     </p>
 
+
     <p>
+
         Five challenges are waiting for you.
+
     </p>
 
-    <h2>🧠 Think • 🧩 Solve • 🔎 Find</h2>
+
+    <h2>
+
+        🧠 Think • 🧩 Solve • 🔎 Find
+
+    </h2>
+
 
     <p>
+
         Complete all five challenges
         to unlock your reward.
+
     </p>
+
 
     <p>
+
         You have <b>3 attempts</b>.
+
     </p>
 
+
     <button onclick="startGame()">
+
         🔓 START CHALLENGE
+
     </button>
+
 
 </div>
 
 
-<!-- ================= CHALLENGE ================= -->
 
-<div id="challengeScreen" class="hidden">
+<!-- ==================================================
+     CHALLENGE SCREEN
+================================================== -->
 
-    <div class="box-number" id="challengeNumber">
+<div id="challengeScreen"
+     class="hidden">
+
+
+    <div class="box-number"
+         id="challengeNumber">
+
         CHALLENGE 1 OF 5
+
     </div>
+
 
     <div class="progress">
 
         Progress:
-        <span id="progressText">1 / 5</span>
+
+        <span id="progressText">
+
+            1 / 5
+
+        </span>
+
 
         <div class="progress-bar">
+
             <div
                 class="progress-fill"
                 id="progressFill">
+
             </div>
+
         </div>
 
     </div>
 
+
     <div class="timer">
+
         ⏱️ Time:
-        <span id="time">60</span>s
+
+        <span id="time">
+
+            60
+
+        </span>
+
+        s
+
     </div>
 
-    <h2 id="challengeTitle"></h2>
 
-    <div id="challengeContent"></div>
+    <h2 id="challengeTitle">
+
+    </h2>
+
+
+    <div id="challengeContent">
+
+    </div>
+
 
     <button onclick="submitAnswer()">
+
         SUBMIT ANSWER
+
     </button>
+
 
     <div
         id="message"
         class="message">
+
     </div>
 
+
     <div class="attempts">
+
         Attempts remaining:
-        <span id="attempts">3</span>
+
+        <span id="attempts">
+
+            3
+
+        </span>
+
     </div>
+
 
 </div>
 
 
-<!-- ================= SUCCESS ================= -->
 
-<div id="successScreen" class="hidden">
+<!-- ==================================================
+     SUCCESS SCREEN
+================================================== -->
+
+<div id="successScreen"
+     class="hidden">
+
 
     <div class="reward">
+
         🎉
+
     </div>
 
+
     <h1>
+
         YOU CRACKED IT!
+
     </h1>
 
-    <p>
-        Congratulations!
-    </p>
 
     <p>
-        You completed all
-        <b>5 Tech Thursday challenges.</b>
+
+        Congratulations!
+
     </p>
+
+
+    <p>
+
+        You completed all
+
+        <b>
+
+            5 Tech Thursday challenges.
+
+        </b>
+
+    </p>
+
 
     <h2>
+
         🍫 YOUR REWARD
+
     </h2>
 
+
     <p>
+
         Show this claim code
         to a Tech Club volunteer.
+
     </p>
+
 
     <div
         class="claim-code"
         id="claimCode">
+
     </div>
 
+
     <p>
+
         One claim code = one reward.
+
     </p>
+
+
+    <!-- INSTAGRAM BUTTON -->
 
     <button
         class="instagram"
@@ -357,25 +729,47 @@ button:hover {
 
     </button>
 
+
 </div>
 
 
-<!-- ================= FAILURE ================= -->
 
-<div id="failedScreen" class="hidden">
+<!-- ==================================================
+     FAILURE SCREEN
+================================================== -->
+
+<div id="failedScreen"
+     class="hidden">
+
 
     <div class="reward">
+
         😈
+
     </div>
 
+
     <h1>
+
         MISSION FAILED
+
     </h1>
 
+
     <p>
+
         You used all your attempts
         or ran out of time.
+
     </p>
+
+
+    <p>
+
+        Better luck next time!
+
+    </p>
+
 
     <button onclick="location.reload()">
 
@@ -383,140 +777,207 @@ button:hover {
 
     </button>
 
+
 </div>
+
 
 
 <div class="footer">
-    Powered by Tech Club 🚀
-</div>
+
+    Powered by RGU Techno Club 🚀
 
 </div>
+
+
+</div>
+
 
 
 <script>
 
-/* ==================================================
-   CHALLENGES
-================================================== */
+
+/* =====================================================
+   CHALLENGE DATA
+===================================================== */
 
 const challenges = [
 
-    /* ---------- 1 MCQ ---------- */
 
-    {
-        type: "mcq",
+/* =====================================================
+   CHALLENGE 1 – MCQ
+===================================================== */
 
-        title: "🧠 Challenge 1 – Tech MCQ",
+{
 
-        question:
+    type: "mcq",
+
+    title:
+        "🧠 Challenge 1 – Tech MCQ",
+
+    question:
         "Which technology allows physical objects to collect and exchange data over a network?",
 
-        options: [
-            "Artificial Intelligence",
-            "Internet of Things (IoT)",
-            "Virtual Reality",
-            "Blockchain"
-        ],
+    options: [
 
-        answer: 1
-    },
+        "Artificial Intelligence",
+
+        "Internet of Things (IoT)",
+
+        "Virtual Reality",
+
+        "Blockchain"
+
+    ],
+
+    answer: 1
+
+},
 
 
-    /* ---------- 2 PUZZLE ---------- */
 
-    {
-        type: "puzzle",
+/* =====================================================
+   CHALLENGE 2 – PUZZLE
+===================================================== */
 
-        title: "🧩 Challenge 2 – Crack the Pattern",
+{
 
-        question:
+    type: "puzzle",
+
+    title:
+        "🧩 Challenge 2 – Crack the Pattern",
+
+    question:
         "Find the missing number:",
 
-        sequence:
+    sequence:
         "2 → 6 → 12 → 20 → 30 → ?",
 
-        options: [
-            "36",
-            "40",
-            "42",
-            "44"
-        ],
+    options: [
 
-        answer: 2
-    },
+        "36",
+
+        "40",
+
+        "42",
+
+        "44"
+
+    ],
+
+    answer: 2
+
+},
 
 
-    /* ---------- 3 RIDDLE ---------- */
 
-    {
-        type: "riddle",
+/* =====================================================
+   CHALLENGE 3 – RIDDLE
+===================================================== */
 
-        title: "🕵️ Challenge 3 – Tech Riddle",
+{
 
-        question:
+    type: "riddle",
+
+    title:
+        "🕵️ Challenge 3 – Tech Riddle",
+
+    question:
+
         "I can think without a brain,<br>" +
+
         "learn without a classroom,<br>" +
+
         "and help humans make decisions.<br><br>" +
+
         "What technology am I?",
 
-        options: [
-            "Artificial Intelligence",
-            "Bluetooth",
-            "GPS",
-            "USB"
-        ],
+    options: [
 
-        answer: 0
-    },
+        "Artificial Intelligence",
+
+        "Bluetooth",
+
+        "GPS",
+
+        "USB"
+
+    ],
+
+    answer: 0
+
+},
 
 
-    /* ---------- 4 FIND ME ---------- */
 
-    {
-        type: "find",
+/* =====================================================
+   CHALLENGE 4 – FIND ME
+===================================================== */
 
-        title: "🔎 Challenge 4 – FIND ME!",
+{
 
-        question:
+    type: "find",
+
+    title:
+        "🔎 Challenge 4 – FIND ME!",
+
+    question:
         "A technology word is hidden inside the grid. Find it!",
 
-        options: [
-            "ROBOT",
-            "CLOUD",
-            "LASER",
-            "DRONE"
-        ],
+    options: [
 
-        answer: 0
-    },
+        "ROBOT",
+
+        "CLOUD",
+
+        "LASER",
+
+        "DRONE"
+
+    ],
+
+    answer: 0
+
+},
 
 
-    /* ---------- 5 SCENE ---------- */
 
-    {
-        type: "scene",
+/* =====================================================
+   CHALLENGE 5 – FIND TECHNOLOGIES IN SCENE
+===================================================== */
 
-        title: "🌆 Challenge 5 – Tech Scene",
+{
 
-        question:
+    type: "scene",
+
+    title:
+        "🌆 Challenge 5 – Find the Technologies",
+
+    question:
         "Look carefully at the scene. Which group of technologies is represented?",
 
-        options: [
-            "AI + IoT + 5G + Cloud",
-            "DVD + Fax + Pager + VHS",
-            "Typewriter + Radio + CD + Calculator",
-            "Torch + Compass + Map + Radio"
-        ],
+    options: [
 
-        answer: 0
-    }
+        "AI + IoT + 5G + Cloud",
+
+        "DVD + Fax + Pager + VHS",
+
+        "Typewriter + Radio + CD + Calculator",
+
+        "Torch + Compass + Map + Radio"
+
+    ],
+
+    answer: 0
+
+}
 
 ];
 
 
-/* ==================================================
-   VARIABLES
-================================================== */
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
 
 let currentChallenge = 0;
 
@@ -526,156 +987,230 @@ let selectedAnswer = null;
 
 let timeLeft = 60;
 
-let timer;
+let timer = null;
 
 
-/* ==================================================
+
+/* =====================================================
    START GAME
-================================================== */
+===================================================== */
 
 function startGame() {
+
 
     document
         .getElementById("startScreen")
         .classList.add("hidden");
 
+
     document
         .getElementById("challengeScreen")
         .classList.remove("hidden");
 
+
     loadChallenge();
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    LOAD CHALLENGE
-================================================== */
+===================================================== */
 
 function loadChallenge() {
 
+
     clearInterval(timer);
+
 
     selectedAnswer = null;
 
+
     timeLeft = 60;
+
 
     const challenge =
         challenges[currentChallenge];
 
 
-    document.getElementById("time").innerText =
+    document
+        .getElementById("time")
+        .innerText =
         timeLeft;
 
-    document.getElementById("attempts").innerText =
+
+    document
+        .getElementById("attempts")
+        .innerText =
         attempts;
 
-    document.getElementById("challengeNumber").innerText =
+
+    document
+        .getElementById("challengeNumber")
+        .innerText =
+
         "CHALLENGE " +
+
         (currentChallenge + 1) +
+
         " OF 5";
 
-    document.getElementById("progressText").innerText =
+
+    document
+        .getElementById("progressText")
+        .innerText =
+
         (currentChallenge + 1) +
+
         " / 5";
 
-    document.getElementById("progressFill").style.width =
-        ((currentChallenge + 1) * 20) + "%";
 
-    document.getElementById("challengeTitle").innerText =
+    document
+        .getElementById("progressFill")
+        .style.width =
+
+        ((currentChallenge + 1) * 20) +
+
+        "%";
+
+
+    document
+        .getElementById("challengeTitle")
+        .innerText =
+
         challenge.title;
 
 
     const content =
-        document.getElementById("challengeContent");
+        document.getElementById(
+            "challengeContent"
+        );
+
 
     content.innerHTML = "";
 
 
-    /* ================= MCQ ================= */
+
+    /* =================================================
+       MCQ
+    ================================================= */
 
     if (challenge.type === "mcq") {
 
+
         const p =
             document.createElement("p");
+
 
         p.innerText =
             challenge.question;
 
+
         content.appendChild(p);
+
 
         createOptions(
             content,
             challenge.options
         );
+
     }
 
 
-    /* ================= PUZZLE ================= */
+
+    /* =================================================
+       PUZZLE
+    ================================================= */
 
     if (challenge.type === "puzzle") {
 
+
         const p =
             document.createElement("p");
 
+
         p.innerText =
             challenge.question;
+
 
         content.appendChild(p);
 
 
-        const box =
+        const puzzle =
             document.createElement("div");
 
-        box.className =
+
+        puzzle.className =
             "puzzle-box";
 
-        box.innerHTML =
+
+        puzzle.innerHTML =
+
             `<div class="sequence">
+
                 ${challenge.sequence}
+
             </div>`;
 
-        content.appendChild(box);
+
+        content.appendChild(puzzle);
 
 
         createOptions(
             content,
             challenge.options
         );
+
     }
 
 
-    /* ================= RIDDLE ================= */
+
+    /* =================================================
+       RIDDLE
+    ================================================= */
 
     if (challenge.type === "riddle") {
 
-        const box =
+
+        const riddle =
             document.createElement("div");
 
-        box.className =
+
+        riddle.className =
             "riddle-box";
 
-        box.innerHTML =
+
+        riddle.innerHTML =
             challenge.question;
 
-        content.appendChild(box);
+
+        content.appendChild(riddle);
 
 
         createOptions(
             content,
             challenge.options
         );
+
     }
 
 
-    /* ================= FIND ME ================= */
+
+    /* =================================================
+       FIND ME
+    ================================================= */
 
     if (challenge.type === "find") {
+
 
         const p =
             document.createElement("p");
 
+
         p.innerText =
             challenge.question;
+
 
         content.appendChild(p);
 
@@ -687,24 +1222,32 @@ function loadChallenge() {
             content,
             challenge.options
         );
+
     }
 
 
-    /* ================= SCENE ================= */
+
+    /* =================================================
+       TECHNOLOGY SCENE
+    ================================================= */
 
     if (challenge.type === "scene") {
+
 
         const p =
             document.createElement("p");
 
+
         p.innerText =
             challenge.question;
+
 
         content.appendChild(p);
 
 
         const scene =
             document.createElement("div");
+
 
         scene.className =
             "scene";
@@ -716,12 +1259,16 @@ function loadChallenge() {
             viewBox="0 0 600 350"
             xmlns="http://www.w3.org/2000/svg">
 
+
             <!-- NIGHT SKY -->
 
             <rect
                 width="600"
                 height="350"
                 fill="#17172b"/>
+
+
+            <!-- MOON -->
 
             <circle
                 cx="520"
@@ -739,6 +1286,7 @@ function loadChallenge() {
                 height="180"
                 fill="#30304b"/>
 
+
             <rect
                 x="160"
                 y="80"
@@ -746,12 +1294,14 @@ function loadChallenge() {
                 height="220"
                 fill="#363653"/>
 
+
             <rect
                 x="290"
                 y="110"
                 width="100"
                 height="190"
                 fill="#292944"/>
+
 
             <rect
                 x="410"
@@ -765,34 +1315,58 @@ function loadChallenge() {
 
             <g fill="#ffcc66">
 
-                <rect x="60" y="145"
-                      width="18" height="18"/>
+                <rect
+                    x="60"
+                    y="145"
+                    width="18"
+                    height="18"/>
 
-                <rect x="100" y="145"
-                      width="18" height="18"/>
+                <rect
+                    x="100"
+                    y="145"
+                    width="18"
+                    height="18"/>
 
-                <rect x="180" y="110"
-                      width="18" height="18"/>
+                <rect
+                    x="180"
+                    y="110"
+                    width="18"
+                    height="18"/>
 
-                <rect x="220" y="110"
-                      width="18" height="18"/>
+                <rect
+                    x="220"
+                    y="110"
+                    width="18"
+                    height="18"/>
 
-                <rect x="310" y="140"
-                      width="18" height="18"/>
+                <rect
+                    x="310"
+                    y="140"
+                    width="18"
+                    height="18"/>
 
-                <rect x="350" y="140"
-                      width="18" height="18"/>
+                <rect
+                    x="350"
+                    y="140"
+                    width="18"
+                    height="18"/>
 
-                <rect x="435" y="120"
-                      width="18" height="18"/>
+                <rect
+                    x="435"
+                    y="120"
+                    width="18"
+                    height="18"/>
 
-                <rect x="475" y="120"
-                      width="18" height="18"/>
+                <rect
+                    x="475"
+                    y="120"
+                    width="18"
+                    height="18"/>
 
             </g>
 
 
-            <!-- AI CAMERA -->
+            <!-- SMART SENSOR -->
 
             <rect
                 x="65"
@@ -804,6 +1378,7 @@ function loadChallenge() {
                 stroke="#69e6a5"
                 stroke-width="4"/>
 
+
             <circle
                 cx="90"
                 cy="210"
@@ -814,17 +1389,14 @@ function loadChallenge() {
             <!-- WIRELESS SIGNAL -->
 
             <path
-                d="M180 190
-                   Q215 150 250 190"
-
+                d="M180 190 Q215 150 250 190"
                 fill="none"
                 stroke="#aaaaff"
                 stroke-width="5"/>
 
-            <path
-                d="M195 200
-                   Q215 175 235 200"
 
+            <path
+                d="M195 200 Q215 175 235 200"
                 fill="none"
                 stroke="#aaaaff"
                 stroke-width="5"/>
@@ -840,18 +1412,16 @@ function loadChallenge() {
                 stroke="#ffcc66"
                 stroke-width="6"/>
 
-            <path
-                d="M325 195
-                   Q340 180 355 195"
 
+            <path
+                d="M325 195 Q340 180 355 195"
                 fill="none"
                 stroke="#ffcc66"
                 stroke-width="4"/>
 
-            <path
-                d="M318 207
-                   Q340 185 362 207"
 
+            <path
+                d="M318 207 Q340 185 362 207"
                 fill="none"
                 stroke="#ffcc66"
                 stroke-width="4"/>
@@ -865,17 +1435,20 @@ function loadChallenge() {
                 r="25"
                 fill="#aaaaff"/>
 
+
             <circle
                 cx="485"
                 cy="205"
                 r="30"
                 fill="#aaaaff"/>
 
+
             <circle
                 cx="515"
                 cy="215"
                 r="22"
                 fill="#aaaaff"/>
+
 
             <rect
                 x="455"
@@ -895,6 +1468,7 @@ function loadChallenge() {
                 rx="10"
                 fill="#6c63ff"/>
 
+
             <rect
                 x="245"
                 y="250"
@@ -903,11 +1477,13 @@ function loadChallenge() {
                 rx="8"
                 fill="#555577"/>
 
+
             <circle
                 cx="250"
                 cy="310"
                 r="15"
                 fill="#08080c"/>
+
 
             <circle
                 cx="340"
@@ -926,6 +1502,7 @@ function loadChallenge() {
                 stroke="#aaaaff"
                 stroke-width="5"/>
 
+
             <line
                 x1="105"
                 y1="40"
@@ -934,11 +1511,13 @@ function loadChallenge() {
                 stroke="#aaaaff"
                 stroke-width="5"/>
 
+
             <circle
                 cx="85"
                 cy="55"
                 r="8"
                 fill="#69e6a5"/>
+
 
             <circle
                 cx="125"
@@ -956,6 +1535,7 @@ function loadChallenge() {
                 height="50"
                 fill="#111118"/>
 
+
             <line
                 x1="0"
                 y1="325"
@@ -967,13 +1547,17 @@ function loadChallenge() {
 
         </svg>
 
+
         <div class="scene-instruction">
 
             🔎 Study the scene carefully.
-            Identify the technologies represented
-            by the objects and signals.
+
+            Identify the technologies
+            represented by the objects
+            and signals.
 
         </div>
+
         `;
 
 
@@ -984,39 +1568,52 @@ function loadChallenge() {
             content,
             challenge.options
         );
+
     }
 
 
     startTimer();
+
 }
 
 
-/* ==================================================
-   CREATE OPTIONS
-================================================== */
+
+/* =====================================================
+   CREATE ANSWER OPTIONS
+===================================================== */
 
 function createOptions(
     container,
     options
 ) {
 
+
     options.forEach(
         function(option, index) {
+
 
             const button =
                 document.createElement("button");
 
+
             button.className =
                 "option";
 
+
             button.innerText =
-                String.fromCharCode(65 + index) +
+
+                String.fromCharCode(
+                    65 + index
+                ) +
+
                 ". " +
+
                 option;
 
 
             button.onclick =
                 function() {
+
 
                     selectAnswer(
                         index,
@@ -1027,19 +1624,24 @@ function createOptions(
 
 
             container.appendChild(button);
+
         }
     );
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    FIND ME GRID
-================================================== */
+===================================================== */
 
 function createFindGrid(container) {
 
+
     const grid =
         document.createElement("div");
+
 
     grid.className =
         "find-grid";
@@ -1074,32 +1676,40 @@ function createFindGrid(container) {
     letters.forEach(
         function(letter) {
 
+
             const cell =
                 document.createElement("div");
+
 
             cell.className =
                 "letter";
 
+
             cell.innerText =
                 letter;
 
+
             grid.appendChild(cell);
+
         }
     );
 
 
     container.appendChild(grid);
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    SELECT ANSWER
-================================================== */
+===================================================== */
 
 function selectAnswer(
     index,
     button
 ) {
+
 
     selectedAnswer =
         index;
@@ -1109,6 +1719,7 @@ function selectAnswer(
         .querySelectorAll(".option")
         .forEach(
             function(btn) {
+
 
                 btn.classList.remove(
                     "selected"
@@ -1121,23 +1732,31 @@ function selectAnswer(
     button.classList.add(
         "selected"
     );
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    SUBMIT ANSWER
-================================================== */
+===================================================== */
 
 function submitAnswer() {
 
-    if (selectedAnswer === null) {
+
+    if (
+        selectedAnswer === null
+    ) {
+
 
         showMessage(
             "⚠️ Please select an answer first.",
             "wrong"
         );
 
+
         return;
+
     }
 
 
@@ -1145,10 +1764,13 @@ function submitAnswer() {
         challenges[currentChallenge];
 
 
+    /* ================= CORRECT ================= */
+
     if (
         selectedAnswer ===
         challenge.answer
     ) {
+
 
         clearInterval(timer);
 
@@ -1162,6 +1784,7 @@ function submitAnswer() {
         setTimeout(
             function() {
 
+
                 currentChallenge++;
 
 
@@ -1170,21 +1793,30 @@ function submitAnswer() {
                     challenges.length
                 ) {
 
+
                     showSuccess();
 
                 }
                 else {
 
+
                     loadChallenge();
 
                 }
+
 
             },
             900
         );
 
+
     }
+
+
+    /* ================= WRONG ================= */
+
     else {
+
 
         attempts--;
 
@@ -1204,6 +1836,7 @@ function submitAnswer() {
             .forEach(
                 function(btn) {
 
+
                     btn.classList.remove(
                         "selected"
                     );
@@ -1218,7 +1851,10 @@ function submitAnswer() {
         );
 
 
-        if (attempts <= 0) {
+        if (
+            attempts <= 0
+        ) {
+
 
             clearInterval(timer);
 
@@ -1227,16 +1863,21 @@ function submitAnswer() {
                 showFailure,
                 900
             );
+
         }
+
     }
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    TIMER
-================================================== */
+===================================================== */
 
 function startTimer() {
+
 
     clearInterval(timer);
 
@@ -1244,6 +1885,7 @@ function startTimer() {
     timer =
         setInterval(
             function() {
+
 
                 timeLeft--;
 
@@ -1258,7 +1900,9 @@ function startTimer() {
                     timeLeft <= 0
                 ) {
 
+
                     clearInterval(timer);
+
 
                     showFailure();
 
@@ -1267,17 +1911,20 @@ function startTimer() {
             },
             1000
         );
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    MESSAGE
-================================================== */
+===================================================== */
 
 function showMessage(
     text,
     type
 ) {
+
 
     const message =
         document.getElementById(
@@ -1295,14 +1942,17 @@ function showMessage(
 
     message.style.display =
         "block";
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    SUCCESS
-================================================== */
+===================================================== */
 
 function showSuccess() {
+
 
     clearInterval(timer);
 
@@ -1331,14 +1981,17 @@ function showSuccess() {
         )
         .innerText =
         generateClaimCode();
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    FAILURE
-================================================== */
+===================================================== */
 
 function showFailure() {
+
 
     clearInterval(timer);
 
@@ -1359,14 +2012,17 @@ function showFailure() {
         .classList.remove(
             "hidden"
         );
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    CLAIM CODE
-================================================== */
+===================================================== */
 
 function generateClaimCode() {
+
 
     const chars =
         "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -1382,39 +2038,46 @@ function generateClaimCode() {
         i++
     ) {
 
+
         code +=
+
             chars[
                 Math.floor(
                     Math.random() *
                     chars.length
                 )
             ];
+
     }
 
 
     return code;
+
 }
 
 
-/* ==================================================
+
+/* =====================================================
    INSTAGRAM
-================================================== */
+===================================================== */
 
 function openInstagram() {
 
-    /*
-       CHANGE THIS
-       TO YOUR REAL INSTAGRAM PAGE.
-    */
 
     window.open(
-        "https://instagram.com/YOUR_INSTAGRAM",
+
+        "https://www.instagram.com/rgutechnoclub/?igsh=MWkzejJybmpvY29rNA==",
+
         "_blank"
+
     );
+
 }
 
 </script>
 
+
 </body>
+
 </html>
 ```
